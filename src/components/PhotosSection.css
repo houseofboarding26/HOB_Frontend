@@ -1,0 +1,193 @@
+/* ───────────────────────────────────────────────────────────────────────────
+   "Yes, you'll get photos. Probably too many." — Figma HOB 4 / timestamps
+   (1440 × 1097).  The polaroids drop onto the stack one after another.
+   Custom CSS only (no Tailwind).
+   ─────────────────────────────────────────────────────────────────────────── */
+
+.photos {
+  --photos-scale: 1;
+  position: relative;
+  width: 100%;
+  height: calc(var(--photos-h) * 1px * var(--photos-scale));
+  overflow: hidden;
+  background: #472f17;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-variation-settings: 'opsz' 14;
+}
+
+.photos__canvas {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: calc(var(--photos-w) * 1px);
+  height: calc(var(--photos-h) * 1px);
+  transform: translateX(-50%) scale(var(--photos-scale));
+  transform-origin: top center;
+}
+
+.photos--mobile .photos__canvas {
+  left: 0;
+  transform: scale(var(--photos-scale));
+  transform-origin: top left;
+}
+
+/* warm grain / vignette */
+.photos__grain {
+  position: absolute;
+  left: -4.1%;
+  top: -18.87%;
+  width: 169.53%;
+  height: 169.58%;
+  max-width: none;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+/* ── Copy ────────────────────────────────────────────────────────────────── */
+.photos__title { margin: 0; }
+
+.photos__line {
+  position: absolute;
+  display: block;
+  font-family: 'Qifolk', Georgia, serif;
+  font-weight: 400;
+  font-size: 90px;
+  line-height: 100px;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  background-image: linear-gradient(180deg, #fef4ea 6.68%, #ffeddb 99.87%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+.photos__line--1 { left: 83px; top: 158px; }
+.photos__line--2 { left: 83px; top: 258px; }
+.photos__line--3 { left: 360px; top: 258px; }
+.photos__line--4 { left: 83px; top: 372px; }
+
+.photos__copy {
+  position: absolute;
+  left: 82px;
+  top: 504px;
+  width: 622px;
+  margin: 0;
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 36px;
+  color: #f7f7f7;
+}
+
+.photos__cta {
+  position: absolute;
+  left: 82px;
+  top: 868px;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 205px;
+  height: 52px;
+  padding: 16px 24px;
+  border: 1px solid #eaeaea;
+  border-radius: 12px;
+  background: #f7f7f7;
+  box-shadow: 0 8px 24px 1px rgba(72, 48, 24, 0.2), 0 2px 6px rgba(42, 26, 12, 0.1);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 19.2px;
+  color: #472f17;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: translate 0.2s ease;
+}
+.photos__cta:hover { translate: 0 -2px; }
+
+/* ── Polaroid stack ──────────────────────────────────────────────────────── */
+.photos__stack {
+  position: absolute;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.photos__layer {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.photos__card {
+  flex: none;
+  position: relative;
+  border-radius: 2px;
+  box-shadow: 0 1.053px 3.158px rgba(26, 15, 5, 0.12), 0 6.316px 18.948px rgba(26, 15, 5, 0.22);
+}
+
+.photos__card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+/* ── Mobile — Figma "Photos – mobile" (430 × 1070) ───────────────────────── */
+/* Normal flow: heading → paragraph → button → polaroids, separated by margins
+   (taken from Figma: 16.7 / 34 / 42.2 px), so the gaps never depend on absolute tops. */
+.photos--mobile .photos__canvas {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  box-sizing: border-box;
+  padding: 80.3px 20px 0;
+}
+
+.photos--mobile .photos__title {
+  position: relative;
+  flex: none;
+  width: 390px;
+  height: 158.8px; /* three 53.33px lines (Figma spacing between them kept) */
+}
+.photos--mobile .photos__line {
+  font-size: 48px;
+  line-height: 53.333px;
+  letter-spacing: 0.5333px;
+}
+.photos--mobile .photos__line--1 { left: 0; top: 0; }
+.photos--mobile .photos__line--2 { left: 0; top: 53.7px; }
+.photos--mobile .photos__line--3 { left: 147.73px; top: 52.4px; }
+.photos--mobile .photos__line--4 { left: 0; top: 105.5px; }
+
+.photos--mobile .photos__copy {
+  position: relative;
+  left: auto;
+  top: auto;
+  flex: none;
+  width: 390px;
+  margin: 16.7px 0 0;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.photos--mobile .photos__cta {
+  position: relative;
+  left: auto;
+  top: auto;
+  flex: none;
+  margin-top: 34px;
+}
+
+.photos--mobile .photos__stack {
+  position: relative;
+  left: auto;
+  top: auto;
+  flex: none;
+  width: 398px;
+  height: 436.9px;
+  margin: 42.2px 0 0 -4px; /* canvas padding is 20; Figma's stack starts at x = 16 */
+}
+
+.photos--mobile .photos__card { border-radius: 1.267px; box-shadow: 0 0.667px 2px rgba(26, 15, 5, 0.12), 0 4px 12px rgba(26, 15, 5, 0.22); }
+.photos--mobile .photos__card img { border-radius: 1.267px; }

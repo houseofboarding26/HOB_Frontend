@@ -1,0 +1,279 @@
+/* ───────────────────────────────────────────────────────────────────────────
+   "Four steps. Zero guilt trips." — Figma HOB 4 / Steps (1440 × 911)
+   Desktop: the stage is pinned while you scroll; each card slides up over the
+   previous one and the number pill rolls 01 → 04.  Custom CSS only.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+.steps {
+  background: #472f17;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-variation-settings: 'opsz' 14;
+}
+
+/* ── Desktop ─────────────────────────────────────────────────────────────── */
+.steps--desktop {
+  --steps-scale: 1;
+  position: relative;
+  width: 100%;
+}
+
+/* GSAP ScrollTrigger pins this element while the steps play */
+.steps__pin {
+  position: relative;
+  width: 100%;
+  height: calc(var(--steps-stage) * 1px * var(--steps-scale));
+  overflow: hidden;
+  background: #472f17;
+}
+
+.steps__canvas {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1440px;
+  height: 911px;
+  transform: translateX(-50%) scale(var(--steps-scale));
+  transform-origin: top center;
+}
+
+.steps__title {
+  position: absolute;
+  left: 256px;
+  top: 119px;
+  margin: 0;
+  font-family: 'Qifolk', Georgia, serif;
+  font-weight: 400;
+  font-size: 90px;
+  line-height: 108px;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  background-image: linear-gradient(180deg, #fef4ea 6.68%, #ffedDB 99.87%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* number pill with rolling counter */
+.steps__number {
+  position: absolute;
+  left: 79px;
+  top: 294px;
+  display: flex;
+  align-items: center;
+  padding: 8px 20px;
+  border-radius: 100px;
+  background: #fff6ed;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 24px;
+  color: #472f17;
+}
+
+.steps__counter {
+  display: block;
+  height: 24px;
+  width: 11px;
+  overflow: hidden;
+}
+
+.steps__digits {
+  display: flex;
+  flex-direction: column;
+}
+
+.steps__digits span { display: block; height: 24px; }
+
+/* cards */
+.steps__cards {
+  position: absolute;
+  left: 319px;
+  top: 296px;
+  width: 1040px;
+  height: 480px;
+  overflow: hidden;
+}
+
+.steps__slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  /* no background: slides cross-fade, a solid fill would hide the ones below */
+}
+
+/* every step except the first starts hidden; GSAP reveals them on scroll */
+.steps__slide:not(:first-child) .steps__content,
+.steps__slide:not(:first-child) .steps__image {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.steps__content {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  padding-right: 40px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.steps__text {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  color: #f7f7f7;
+}
+
+.steps__text h3 {
+  margin: 0;
+  font-weight: 500;
+  font-size: 40px;
+  line-height: 48px;
+  white-space: nowrap;
+}
+
+.steps__body {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 36px;
+}
+
+.steps__body p { margin: 0; width: 480px; }
+
+.steps__hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 28px;
+  color: rgba(255, 246, 237, 0.74);
+}
+
+.steps__hint img { width: 16px; height: 16px; display: block; }
+
+.steps__image {
+  flex: none;
+  width: 460px;
+  height: 480px;
+  display: block;
+  object-fit: cover;
+}
+
+.steps__divider {
+  position: absolute;
+  left: 323px;
+  top: 816px;
+  width: 1040px;
+  height: 1px;
+  background: rgba(247, 247, 247, 0.35);
+}
+
+/* ── Mobile — Figma "Steps – mobile" ─────────────────────────────────────── */
+.msteps {
+  box-sizing: border-box;
+  padding: 80px 20px;
+  overflow: hidden;
+}
+
+.msteps__title {
+  margin: 0 0 40px;
+  max-width: 375px;
+  font-family: 'Qifolk', Georgia, serif;
+  font-weight: 400;
+  font-size: 46px;
+  line-height: 55.2px;
+  letter-spacing: 0.42px;
+  background-image: linear-gradient(180deg, #fef4ea 6.68%, #ffedDB 99.87%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.msteps__step {
+  padding-top: 40px;
+}
+
+.msteps__step:first-child { padding-top: 0; }
+.msteps__step:last-child { padding-bottom: 40px; }
+
+.msteps__step:not(:last-child) {
+  padding-bottom: 40px;
+  border-bottom: 1px solid rgba(247, 247, 247, 0.35);
+}
+
+.msteps__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 15px;
+  border-radius: 100px;
+  background: #fff6ed;
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 12px;
+  color: #472f17;
+}
+
+.msteps__step h3 {
+  margin: 12px 0 0;
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 26px;
+  color: #fff6ed;
+}
+
+.msteps__body {
+  margin-top: 16px;
+  font-size: 16px;
+  line-height: 24px;
+  color: rgba(255, 246, 237, 0.8);
+}
+
+.msteps__body p { margin: 0 0 24px; }
+.msteps__body p:last-child { margin-bottom: 0; }
+
+.msteps .steps__hint {
+  margin-top: 16px;
+  gap: 4.2px;
+  font-size: 14px;
+  line-height: 19.6px;
+}
+.msteps .steps__hint img { width: 11.2px; height: 11.2px; }
+
+.msteps__media {
+  position: relative;
+  width: 100%;
+  max-width: 390px;
+  height: 248px;
+  margin-top: 32px;
+  overflow: hidden;
+}
+
+.msteps__media--map img {
+  position: absolute;
+  left: 0;
+  top: -155px;
+  width: 400px;
+  height: 419.476px;
+  max-width: none;
+}
+
+.msteps__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.msteps__sticker { position: absolute; max-width: none; object-fit: cover; }
+.msteps__sticker--2 { left: 99px; top: 14px; width: 146px; height: 146px; }
+.msteps__sticker--3 { left: 127px; top: 110px; width: 149.5px; height: 149.5px; }
+.msteps__sticker--4 { left: 79px; top: 70px; width: 185.5px; height: 177.5px; }

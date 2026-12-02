@@ -1,0 +1,462 @@
+/* ───────────────────────────────────────────────────────────────────────────
+   "Ways to stay" — Figma HOB 4 / Ways to stay (1440 × 1097)
+   Hover a card: it opens, the others collapse to glass tiles and the
+   background photo cross-fades to that card's image.  Custom CSS only.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+.ways {
+  --ways-scale: 1;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: #fff6ed;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-variation-settings: 'opsz' 14;
+}
+
+/* ── Backgrounds (cross-fade) ────────────────────────────────────────────── */
+.ways__bg {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+.ways__bg.is-on { opacity: 1; }
+
+/* BG 2 / BG 3 bleed past the frame (Figma inset -55px -72px) and settle in */
+.ways__bg--2,
+.ways__bg--3 {
+  inset: -55px -72px;
+  transform: scale(1.05);
+  transition: opacity 0.8s ease, transform 1.4s var(--ease-out);
+}
+.ways__bg--2.is-on,
+.ways__bg--3.is-on { transform: scale(1); }
+
+.ways__bg img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  max-width: none;
+}
+
+.ways__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(71, 47, 23, 0.78) 0%, rgba(71, 47, 23, 0.35) 45%, rgba(71, 47, 23, 0.7) 100%);
+  pointer-events: none;
+}
+
+/* ── Desktop canvas ──────────────────────────────────────────────────────── */
+.ways:not(.ways--mobile) {
+  height: calc(1097px * var(--ways-scale));
+}
+
+.ways__canvas {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1440px;
+  height: 1097px;
+  transform: translateX(-50%) scale(var(--ways-scale));
+  transform-origin: top center;
+}
+
+.ways__content {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  padding: 0 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.ways__header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ways__eyebrow {
+  margin: 0;
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 24px;
+  letter-spacing: 0.72px;
+  color: rgba(255, 246, 237, 0.85);
+}
+
+.ways__title {
+  margin: 0;
+  width: 900px;
+  font-family: 'Qifolk', Georgia, serif;
+  font-weight: 400;
+  font-size: 90px;
+  line-height: 91px;
+  background-image: linear-gradient(180deg, #fef4ea, #ffeddb);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+.ways__title span { display: block; width: max-content; }
+
+.ways__sub {
+  margin: 0;
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 30px;
+  color: rgba(255, 246, 237, 0.9);
+}
+
+/* ── Cards row ───────────────────────────────────────────────────────────── */
+.ways__cards {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 42px;
+  width: 1200px;
+  height: 480px;
+  margin-top: 64px;
+}
+
+.wcard {
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  width: 312px;
+  height: 300px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 10px 28px rgba(71, 47, 23, 0.08);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: inherit;
+  text-decoration: none;
+  transition:
+    width 0.7s var(--ease-out),
+    height 0.7s var(--ease-out),
+    background-color 0.5s ease,
+    border-color 0.5s ease,
+    box-shadow 0.7s var(--ease-out);
+}
+
+.wcard.is-open {
+  width: 451px;
+  height: 400px;
+  border-color: #fff;
+  background: #fff6ed;
+  box-shadow: 0 24px 48px rgba(71, 47, 23, 0.28);
+}
+
+/* centred title (collapsed state) */
+.wcard__centre {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  margin-top: -20px;
+  text-align: center;
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 40px;
+  color: #fff6ed;
+  transition: opacity 0.35s ease, transform 0.6s var(--ease-out);
+}
+.wcard.is-open .wcard__centre {
+  opacity: 0;
+  transform: translateY(-40px);
+}
+
+/* every text block lives in a clipping "mask" and slides up into place */
+.wcard__mask {
+  position: absolute;
+  left: 27px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.wcard__mask--title { top: 27px; width: 395px; height: 46px; }
+.wcard__mask--desc  { top: 83px; width: 390px; height: 104px; }
+.wcard__mask--tags  { top: 281px; width: 395px; height: 30px; }
+.wcard__mask--link  { top: 343px; width: 352px; height: 28px; }
+.wcard__mask--arrow { left: auto; right: 29px; top: 345px; width: 24px; height: 24px; }
+
+.wcard__title,
+.wcard__desc,
+.wcard__tags,
+.wcard__link,
+.wcard__arrow {
+  display: block;
+  transition: transform 0.4s var(--ease-out);
+}
+
+.wcard__title {
+  font-weight: 500;
+  font-size: 34px;
+  line-height: 46px;
+  color: #472f17;
+  white-space: nowrap;
+  transform: translateY(46px);
+}
+.wcard__desc {
+  width: 390px;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 26px;
+  color: rgba(71, 47, 23, 0.8);
+  transform: translateY(104px);
+}
+.wcard__tags {
+  display: flex;
+  gap: 8px;
+  transform: translateY(30px);
+}
+.wcard__tag {
+  display: inline-flex;
+  padding: 5px 12px;
+  border-radius: 100px;
+  background: rgba(71, 47, 23, 0.08);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 20px;
+  color: #472f17;
+  white-space: nowrap;
+}
+.wcard__link {
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 28px;
+  color: #472f17;
+  white-space: nowrap;
+  transform: translateY(28px);
+}
+.wcard__arrow {
+  width: 24px;
+  height: 24px;
+  transform: translateX(-24px);
+}
+
+.wcard__line {
+  position: absolute;
+  left: 27px;
+  top: 329px;
+  width: 0;
+  height: 1px;
+  background: rgba(71, 47, 23, 0.2);
+  transition: width 0.5s var(--ease-out);
+}
+
+/* opened: text rises in with a small stagger, after the card has started growing */
+.wcard.is-open .wcard__title { transform: none; transition-duration: 0.7s; transition-delay: 0.12s; }
+.wcard.is-open .wcard__desc  { transform: none; transition-duration: 0.7s; transition-delay: 0.2s; }
+.wcard.is-open .wcard__tags  { transform: none; transition-duration: 0.7s; transition-delay: 0.28s; }
+.wcard.is-open .wcard__line  { width: calc(100% - 60px); transition-delay: 0.3s; }
+.wcard.is-open .wcard__link  { transform: none; transition-duration: 0.7s; transition-delay: 0.36s; }
+.wcard.is-open .wcard__arrow { transform: none; transition-duration: 0.7s; transition-delay: 0.42s; }
+
+/* accent card (Last-minute stays) */
+.wcard--accent .wcard__tag { background: rgba(226, 146, 58, 0.2); color: #a85a12; }
+.wcard--accent .wcard__link { color: #a85a12; }
+
+.wcard:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+/* ── Footer row ──────────────────────────────────────────────────────────── */
+.ways__divider {
+  width: 1200px;
+  height: 1px;
+  margin-top: 48px;
+  background: rgba(255, 246, 237, 0.3);
+}
+
+.ways__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 1200px;
+  height: 56px;
+  margin-top: 32px;
+}
+
+.ways__every { display: flex; align-items: center; gap: 20px; }
+.ways__every p {
+  margin: 0;
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 28px;
+  color: rgba(255, 246, 237, 0.9);
+  white-space: nowrap;
+}
+.ways__icons { display: flex; gap: 16px; }
+.ways__icons img { display: block; width: 28px; height: 28px; }
+
+.ways__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 205px;
+  height: 52px;
+  padding: 16px 24px;
+  border: 1px solid #eaeaea;
+  border-radius: 12px;
+  background: #fff6ed;
+  box-shadow: 0 8px 24px 1px rgba(72, 48, 24, 0.2), 0 2px 6px rgba(42, 26, 12, 0.1);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 19.2px;
+  color: #472f17;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.2s ease;
+}
+.ways__cta:hover { transform: translateY(-2px); }
+
+/* ── Mobile — Figma "Ways to stay – mobile" (accordion) ──────────────────── */
+.ways--mobile { height: auto; }
+
+.ways--mobile .ways__content {
+  position: relative;
+  inset: auto;
+  padding: 80px 20px;
+  align-items: stretch;
+  justify-content: flex-start;
+}
+
+.ways--mobile .ways__header { gap: 0; }
+.ways--mobile .ways__eyebrow { font-size: 13px; line-height: 18px; letter-spacing: 0.26px; }
+.ways--mobile .ways__title {
+  width: auto;
+  margin-top: 12px;
+  font-size: 46px;
+  line-height: 48px;
+}
+.ways--mobile .ways__sub { margin-top: 16px; font-size: 16px; line-height: 24px; }
+
+.mways {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 40px;
+}
+
+.mways__card {
+  box-sizing: border-box;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.18);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition: background-color 0.5s ease, box-shadow 0.5s ease, border-color 0.5s ease;
+}
+.mways__card.is-open {
+  border-color: #fff;
+  background: #fff6ed;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.25);
+}
+
+.mways__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 20px 22px;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  transition: padding 0.4s var(--ease-out);
+}
+.mways__card.is-open .mways__head { padding: 24px 22px 0; }
+
+.mways__title {
+  flex: 1;
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 28px;
+  color: #fff6ed;
+  transition: font-size 0.4s var(--ease-out), color 0.4s ease;
+}
+.mways__card.is-open .mways__title { font-size: 28px; line-height: 34px; color: #472f17; }
+
+.mways__plus {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(255, 246, 237, 0.6);
+  border-radius: 16px;
+  transition: opacity 0.3s ease;
+}
+.mways__card.is-open .mways__plus { opacity: 0; }
+
+/* body opens with a grid-rows transition (no fixed heights) */
+.mways__body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.55s var(--ease-out);
+}
+.mways__card.is-open .mways__body { grid-template-rows: 1fr; }
+.mways__inner { min-height: 0; overflow: hidden; }
+
+.mways__card.is-open .mways__inner { padding: 14px 22px 24px; }
+.mways__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.mways__card.is-open .mways__inner { opacity: 1; transition-delay: 0.15s; }
+
+.mways__desc {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  color: rgba(24, 14, 4, 0.8);
+}
+.mways__tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.mways__line { height: 1px; background: rgba(71, 47, 23, 0.14); }
+.mways__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 26px;
+  color: #472f17;
+  text-decoration: none;
+}
+.mways__link img { width: 24px; height: 24px; display: block; }
+.mways__card.wcard--accent .mways__link { color: #a85a12; }
+
+.ways--mobile .ways__footer {
+  flex-direction: column;
+  gap: 32px;
+  width: 100%;
+  height: auto;
+  margin-top: 40px;
+}
+.ways--mobile .ways__every { flex-direction: column; gap: 10px; }
+.ways--mobile .ways__every p { font-size: 16px; line-height: 22px; }
+.ways--mobile .ways__cta { width: 100%; }
+
+/* Figma mobile: one wide photo, cropped the same way (BG – Boarding centres) */
+.ways__bg--mobile { inset: -0.39px 0 -10.61px 0; }
+.ways__bg--mobile img {
+  left: -74.15%;
+  top: -1.17%;
+  width: 357.95%;
+  height: 100%;
+  object-fit: cover;
+}

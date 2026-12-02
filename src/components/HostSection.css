@@ -1,0 +1,201 @@
+/* ───────────────────────────────────────────────────────────────────────────
+   "Love pets? Let's make it pay." — Figma HOB 4 / Host (1440 × 1097)
+   Custom CSS only (no Tailwind).
+   ─────────────────────────────────────────────────────────────────────────── */
+
+.host {
+  --host-scale: 1;
+  position: relative;
+  width: 100%;
+  height: calc(var(--host-h) * 1px * var(--host-scale));
+  overflow: hidden;
+  background: #472f17;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-variation-settings: 'opsz' 14;
+}
+
+.host__canvas {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: calc(var(--host-w) * 1px);
+  height: calc(var(--host-h) * 1px);
+  transform: translateX(-50%) scale(var(--host-scale));
+  transform-origin: top center;
+}
+.host--mobile .host__canvas { left: 0; transform: scale(var(--host-scale)); transform-origin: top left; }
+
+.host__grain {
+  position: absolute;
+  left: -1.88%;
+  top: -2.33%;
+  width: 155.03%;
+  height: 155.07%;
+  max-width: none;
+  opacity: 0.38;
+  pointer-events: none;
+}
+
+.host__eyebrow {
+  position: absolute;
+  left: 82px;
+  top: 182px;
+  margin: 0;
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 24px;
+  color: rgba(255, 246, 237, 0.85);
+}
+
+.host__title {
+  position: absolute;
+  left: 82px;
+  top: 226px; /* two 100px lines centred on y = 326 */
+  width: 554px;
+  margin: 0;
+}
+.host__line {
+  display: block;
+  font-family: 'Qifolk', Georgia, serif;
+  font-weight: 400;
+  font-size: 90px;
+  line-height: 100px;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  background-image: linear-gradient(180deg, #fef4ea 6.68%, #ffeddb 99.87%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.host__para {
+  position: absolute;
+  left: 82px;
+  top: 454px;
+  width: 569px;
+  margin: 0;
+  font-size: 24px;
+  line-height: 36px;
+  color: #f7f7f7;
+}
+
+.host__points {
+  position: absolute;
+  left: 82px;
+  top: 674px;
+  width: 619px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.host__point {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 246, 237, 0.35);
+  border-radius: 999px;
+  background: rgba(255, 246, 237, 0.06);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 22px;
+  color: #fff6ed;
+  white-space: nowrap;
+}
+.host__point img { width: 18px; height: 18px; display: block; }
+
+.host__cta {
+  position: absolute;
+  left: 82px;
+  top: 830px;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 205px;
+  height: 52px;
+  padding: 16px 24px;
+  border: 1px solid #eaeaea;
+  border-radius: 12px;
+  background: #fff6ed;
+  box-shadow: 0 8px 24px 1px rgba(72, 48, 24, 0.2), 0 2px 6px rgba(42, 26, 12, 0.1);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 19.2px;
+  color: #472f17;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: translate 0.2s ease;
+}
+.host__cta:hover { translate: 0 -2px; }
+
+.host__call {
+  position: absolute;
+  left: 82px;
+  top: 926px; /* 44px below the button */
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  color: rgba(255, 246, 237, 0.75);
+  white-space: nowrap;
+}
+.host__call img { width: 18px; height: 18px; display: block; }
+.host__call a { font-weight: 500; color: #fff6ed; text-decoration: underline; text-underline-position: from-font; }
+.host__call a:hover { opacity: 0.8; }
+
+.host__photo {
+  position: absolute;
+  left: 743px;
+  top: 93px;
+  width: 630px;
+  height: 911px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.host__photo img {
+  position: absolute;
+  left: -98.58%;
+  top: 0;
+  width: 259.07%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+.host__hound {
+  position: absolute;
+  left: 761px;
+  top: 376px;
+  width: 593.203px;
+  height: 464px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.host__hound img {
+  position: absolute;
+  left: -6.84%;
+  top: 0;
+  width: 113.98%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+/* ── Mobile — Figma "Host – mobile" (430 × 1382) ─────────────────────────── */
+.host--mobile .host__eyebrow { left: 20px; top: 80px; font-size: 13px; line-height: 18px; }
+.host--mobile .host__title { left: 20px; top: 110px; width: 360px; }
+.host--mobile .host__line { font-size: 46px; line-height: 48px; letter-spacing: 0.4px; }
+.host--mobile .host__para { left: 20px; top: 222px; width: 390px; font-size: 16px; line-height: 24px; }
+.host--mobile .host__points { left: 20px; top: 382px; width: 390px; }
+.host--mobile .host__cta { left: 20px; top: 582px; }
+.host--mobile .host__call { left: 20px; top: 660px; width: 390px; white-space: normal; align-items: flex-start; }
+.host--mobile .host__call img { margin-top: 3px; }
+.host--mobile .host__photo { left: 20px; top: 750px; /* phone line ends ≈708 → 42px air (Figma 40) */ width: 390px; height: 563.952px; }
+.host--mobile .host__hound { left: 31.14px; top: 925.19px; width: 367.221px; height: 287.238px; }

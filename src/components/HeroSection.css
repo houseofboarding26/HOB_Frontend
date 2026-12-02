@@ -1,0 +1,285 @@
+/* ───────────────────────────────────────────────────────────────────────────
+   Home hero — Figma "HOB 4 / hero section floating" (1440 × 1097)
+   Custom CSS only (no Tailwind).
+   ─────────────────────────────────────────────────────────────────────────── */
+
+.hero {
+  --hero-scale: 1;
+  --hero-w: 1440px;
+  --hero-h: 1097px;
+
+  position: relative;
+  width: 100%;
+  height: calc(var(--hero-h) * var(--hero-scale));
+  overflow: hidden;
+  background: #fff6ed;
+}
+
+/* fixed 1440×1097 design canvas, scaled & centred */
+.hero__canvas {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--hero-w);
+  height: var(--hero-h);
+  transform: translateX(-50%) scale(var(--hero-scale));
+  transform-origin: top center;
+}
+
+/* Figma "hero section" frame: 2013.38 × 1388.27, centred at (50% + 45.69, 50% + 31.64) */
+.hero__stage {
+  position: absolute;
+  left: -241px;
+  top: -114px;
+  width: 2013.38px;
+  height: 1388.27px;
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero__layer {
+  position: absolute;
+}
+
+.hero__layer--rotated {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero__rot {
+  position: relative;
+  flex: none;
+}
+
+/* svg that bleeds outside its layer (Figma inset: -x%) */
+.hero__bleed {
+  position: absolute;
+  display: block;
+}
+
+.hero__bleed img,
+.hero__crop img,
+.hero__cover {
+  position: absolute;
+  max-width: none;
+}
+
+.hero__bleed img {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hero__cover {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* treat png: transparent padding is cropped away exactly like Figma */
+.hero__crop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.hero__crop img {
+  left: 0;
+  top: -20.49%;
+  width: 100%;
+  height: 120.65%;
+}
+
+/* ── Copy ────────────────────────────────────────────────────────────────── */
+.hero__content {
+  position: absolute;
+  left: 0;
+  top: 387px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  /* no stacking context of its own: heading copy sits between the stage layers, the CTA above all */
+  pointer-events: none;
+}
+
+.hero__content > * {
+  pointer-events: auto;
+}
+
+.hero__eyebrow {
+  margin: 0;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-variation-settings: 'opsz' 14;
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 21.6px;
+  color: rgba(35, 21, 7, 0.82);
+  white-space: nowrap;
+  opacity: 0;
+  animation: hero-fade-up 0.6s cubic-bezier(0.215, 0.61, 0.355, 1) forwards;
+  --rise: 16px;
+}
+
+.hero__title {
+  margin: 13.5px 0 0;
+  font-family: 'Qifolk', Georgia, serif;
+  font-weight: 400;
+  font-size: 90px;
+  line-height: 93px; /* lines sit 93px apart in Figma */
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.hero__line {
+  display: block;
+}
+
+.hero__word {
+  display: inline-block;
+  background-image: linear-gradient(180deg, #df9646 6.68%, #f07d00 99.87%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  opacity: 0;
+  animation: hero-word-in 1.3s cubic-bezier(0.215, 0.61, 0.355, 1) forwards;
+  animation-delay: calc(var(--i) * 90ms);
+}
+
+.hero__sub {
+  margin: 25.5px 0 0;
+  width: 657px;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-variation-settings: 'opsz' 14;
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 36px;
+  color: #180e04;
+  opacity: 0;
+  animation: hero-fade-up 0.8s cubic-bezier(0.215, 0.61, 0.355, 1) 0.7s forwards;
+  --rise: 24px;
+}
+
+.hero__cta {
+  margin-top: 69px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 205px;
+  height: 52px;
+  padding: 16px 24px;
+  border: 1px solid #392612;
+  border-radius: 12px;
+  background-image: linear-gradient(102.94deg, #3a2713 1.74%, #352310 52.51%, #2f1f0e 98%);
+  box-shadow: 0 8px 24px 1px rgba(72, 48, 24, 0.2), 0 2px 6px rgba(42, 26, 12, 0.1);
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-variation-settings: 'opsz' 14;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 19.2px;
+  color: #f7f7f7;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hero__cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px 1px rgba(72, 48, 24, 0.28), 0 2px 6px rgba(42, 26, 12, 0.1);
+}
+
+/* ── Motion (from Figma timeline) ────────────────────────────────────────── */
+.hero__float {
+  animation: hero-bob 3s ease-in-out infinite alternate;
+}
+
+@keyframes hero-bob {
+  from { transform: translateY(-7px); }
+  to   { transform: translateY(7px); }
+}
+
+@keyframes hero-fade-up {
+  from { opacity: 0; transform: translateY(var(--rise, 16px)); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes hero-word-in {
+  from { opacity: 0; transform: translateY(60px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__eyebrow,
+  .hero__word,
+  .hero__sub {
+    animation: none;
+    opacity: 1;
+  }
+  .hero__float {
+    animation: none;
+  }
+}
+
+/* ── Mobile — Figma "Hero – mobile" (430 × 850) ─────────────────────────── */
+.hero--mobile {
+  --hero-w: 430px;
+  --hero-h: 850px;
+}
+
+.hero--mobile .hero__stage {
+  left: 0;
+  top: 0;
+  width: 430px;
+  height: 850px;
+}
+
+.hero--mobile .hero__canvas {
+  left: 0;
+  transform: scale(var(--hero-scale));
+  transform-origin: top left;
+}
+
+.hero--mobile .hero__content {
+  /* Figma centres the copy on x = 208.4 */
+  top: 398px;
+  width: 416.8px;
+}
+
+.hero--mobile .hero__eyebrow {
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: 1.2px;
+}
+
+.hero--mobile .hero__title {
+  margin-top: 16.4px;
+  font-size: 46.8px;
+  line-height: 52.16px;
+  letter-spacing: 0.52px;
+}
+
+.hero--mobile .hero__sub {
+  width: 350px;
+  margin-top: 41.6px;
+  font-size: 17px;
+  line-height: 26px;
+}
+
+.hero--mobile .hero__cta {
+  margin-top: 54px;
+}
+
+/* ── Stacking (Figma): patterns < copy < pets < treats < CTA ─────────────── */
+.hero__stage--back { z-index: 1; }
+.hero__eyebrow,
+.hero__title,
+.hero__sub { position: relative; z-index: 2; }
+.hero__stage--pets { z-index: 3; }
+.hero__stage--front { z-index: 4; }
+.hero__cta { position: relative; z-index: 5; }
