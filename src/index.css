@@ -1,23 +1,47 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Qifolk";
+  src: url("/src/assets/fonts/Qifolk.otf") format("opentype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme {
-  --color-primary: #F5C842;
-  --color-primary-dark: #e0b030;
-  --color-secondary: #1A3DAB;
-  --color-secondary-dark: #152f88;
+  /* HOB Brand Colors */
+  --color-hob-orange: #E2923A;
+  --color-hob-offwhite: #FFF6ED;
+  --color-hob-brown: #472F17;
+
+  /* HOB Gradients */
+  --gradient-hob-orange: linear-gradient(180deg, #DF9646 0%, #F07D00 100%);
+  --gradient-hob-cream: linear-gradient(180deg, #FEF4EA 0%, #FFEDDB 100%);
+
+  /* HOB Fonts */
+  --font-hob-headline: "Qifolk", Georgia, serif;
+  --font-hob-body: "DM Sans", system-ui, sans-serif;
+  /* Site-wide palette = the three Figma brand colours.
+     primary   → brand orange   (#E2923A)
+     secondary → brand brown    (#472F17)
+     grays     → warm browns that sit on the off-white page (#FFF6ED) */
+  --color-primary: #E2923A;
+  --color-primary-dark: #C9792A;
+  --color-secondary: #472F17;
+  --color-secondary-dark: #2F1F0E;
   --color-success: #1D9E75;
   --color-error: #E74C3C;
 
-  --color-gray-50: #f9fafb;
-  --color-gray-100: #f3f4f6;
-  --color-gray-200: #e5e7eb;
-  --color-gray-300: #d1d5db;
-  --color-gray-400: #9ca3af;
-  --color-gray-500: #6b7280;
-  --color-gray-600: #4b5563;
-  --color-gray-700: #374151;
-  --color-gray-800: #1f2937;
-  --color-gray-900: #111827;
+  --color-gray-50: #FFF6ED;
+  --color-gray-100: #FBEBDA;
+  --color-gray-200: #EBDCCB;
+  --color-gray-300: #D9C6B0;
+  --color-gray-400: #A89580;
+  --color-gray-500: #7D6A58;
+  --color-gray-600: #5E4A37;
+  --color-gray-700: #4A3826;
+  --color-gray-800: #35261A;
+  --color-gray-900: #231810;
 
   --font-body: "Inter", system-ui, sans-serif;
   --font-display: "Fraunces", "Inter", Georgia, serif;
@@ -40,6 +64,33 @@
     letter-spacing: -0.02em;
   }
 }
+/* HOB Floating heart animation */
+@keyframes hobFloat {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  33%       { transform: translateY(-18px) rotate(3deg); }
+  66%       { transform: translateY(-8px) rotate(-2deg); }
+}
+
+/* HOB Design System Utilities */
+.font-qifolk {
+  font-family: var(--font-hob-headline);
+  font-weight: normal;
+}
+
+.text-gradient-orange {
+  background: var(--gradient-hob-orange);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-cream {
+  background: var(--gradient-hob-cream);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
 .hob-logo {
     max-width: 120px;
 }

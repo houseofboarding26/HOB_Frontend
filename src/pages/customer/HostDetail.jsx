@@ -266,7 +266,7 @@ export default function HostDetail() {
   return (
     <div className="bg-gray-50 min-h-full">
       {/* ── Back bar ── */}
-      <div className="bg-white border-b border-gray-200 px-5 py-3 sticky top-0 z-10">
+      <div className="bg-white border-b border-gray-200 px-5 py-3 sticky-under-nav z-10">
         <button
           onClick={() => navigate(-1)}
           className="flex items-center gap-1.5 text-sm text-gray-600 hover:text-secondary font-medium transition-colors"
@@ -530,7 +530,7 @@ export default function HostDetail() {
 
         {/* ── Right column: Pricing & Booking ── */}
         <div className="lg:col-span-1">
-          <div className="sticky top-16 space-y-4">
+          <div className="sticky-under-nav space-y-4" style={{ top: 'calc(var(--nav-offset, 0px) + 24px)' }}>
 
             {/* Pricing card */}
             <div className="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">

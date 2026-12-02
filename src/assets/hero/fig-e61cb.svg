@@ -1,0 +1,63 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="469.01" height="531.825" viewBox="0 0 469.01 531.825" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="pattern">
+<g id="Ellipse 6" filter="url(#filter0_dfg_0_5066)">
+<ellipse cx="234.505" cy="265.912" rx="189.283" ry="220.69" fill="#FFF1E3"/>
+</g>
+<g id="Ellipse 7" filter="url(#filter1_dfg_0_5066)">
+<ellipse cx="308.627" cy="273.868" rx="115.161" ry="139.868" fill="#FFE8D1"/>
+</g>
+<g id="Ellipse 8" filter="url(#filter2_dfg_0_5066)">
+<ellipse cx="322.027" cy="258.374" rx="88.3598" ry="93.385" fill="#FFF1E2"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_dfg_0_5066" x="0" y="0" width="469.01" height="531.825" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="3.61778"/>
+<feGaussianBlur stdDeviation="1.80889"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_5066"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_5066" result="shape"/>
+<feGaussianBlur stdDeviation="22.6111" result="effect2_foregroundBlur_0_5066"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.55282580852508545 0.55282580852508545" numOctaves="3" seed="3316" />
+<feDisplacementMap in="effect2_foregroundBlur_0_5066" scale="7.2355523109436035" xChannelSelector="R" yChannelSelector="G" result="displacedImage" width="100%" height="100%" />
+<feMerge result="effect3_texture_0_5066">
+<feMergeNode in="displacedImage"/>
+</feMerge>
+</filter>
+<filter id="filter1_dfg_0_5066" x="148.244" y="88.778" width="320.766" height="370.181" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="3.61778"/>
+<feGaussianBlur stdDeviation="1.80889"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_5066"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_5066" result="shape"/>
+<feGaussianBlur stdDeviation="22.6111" result="effect2_foregroundBlur_0_5066"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.99900001287460327 0.99900001287460327" numOctaves="3" seed="3316" />
+<feDisplacementMap in="effect2_foregroundBlur_0_5066" scale="7.2355523109436035" xChannelSelector="R" yChannelSelector="G" result="displacedImage" width="100%" height="100%" />
+<feMerge result="effect3_texture_0_5066">
+<feMergeNode in="displacedImage"/>
+</feMerge>
+</filter>
+<filter id="filter2_dfg_0_5066" x="188.445" y="119.767" width="267.164" height="277.214" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="3.61778"/>
+<feGaussianBlur stdDeviation="1.80889"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_5066"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_5066" result="shape"/>
+<feGaussianBlur stdDeviation="22.6111" result="effect2_foregroundBlur_0_5066"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.18427526950836182 0.18427526950836182" numOctaves="3" seed="3316" />
+<feDisplacementMap in="effect2_foregroundBlur_0_5066" scale="7.2355523109436035" xChannelSelector="R" yChannelSelector="G" result="displacedImage" width="100%" height="100%" />
+<feMerge result="effect3_texture_0_5066">
+<feMergeNode in="displacedImage"/>
+</feMerge>
+</filter>
+</defs>
+</svg>

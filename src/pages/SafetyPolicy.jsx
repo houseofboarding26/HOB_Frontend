@@ -11,7 +11,7 @@ export default function SafetyPolicy() {
         This Policy sets out, in detail, the safety-related responsibilities of each party involved in a booking
         made through House of Boarding: the Pet Parent/Customer, the Hospitality Partner/Host, and House of
         Boarding itself. It is intended to be read alongside, and does not replace, the Terms &amp; Conditions,
-        Privacy Policy, Refund &amp; Cancellation Policy, and the On-Site Care &amp; Safety Agreement signed at check-in.
+        Privacy Policy, Refund &amp; Cancellation Policy, and the On-Site Care &amp; Safety form signed at check-in.
       </p>
 
       <Section n={1} title="Information Collected for Safety Purposes">
@@ -62,7 +62,7 @@ export default function SafetyPolicy() {
           <li>Confirm the pet being boarded is of a species lawful to keep/board in India, per the Terms &amp; Conditions and applicable Wildlife (Protection) Act, 1972 provisions.</li>
           <li>Carry original or certified copies of vaccination records, and any current medication with clear dosage instructions.</li>
           <li>Provide a valid ID proof and at least one emergency contact (in addition to yourself) who can be reached if you are unavailable.</li>
-          <li>Read and sign the On-Site Care &amp; Safety Agreement with the Hospitality Partner/Host, and cooperate with any reasonable document checks the Host performs.</li>
+          <li>Read and sign the On-Site Care &amp; Safety form with the Hospitality Partner/Host, and cooperate with any reasonable document checks the Host performs.</li>
           <li>Disclose any known compatibility issues (e.g., your pet does not get along with other dogs/cats) so the Host can plan accordingly.</li>
           <li>Drop your pet on the agreed check-in date/time; if you anticipate a delay, inform the Host to avoid being treated as a no-show.</li>
         </ul>
@@ -103,7 +103,7 @@ export default function SafetyPolicy() {
 
         <p className="font-semibold text-gray-800 mb-2">3.3 At Check-In</p>
         <ul className="list-disc pl-5 space-y-1.5 mb-5">
-          <li>Collect the signed On-Site Care &amp; Safety Agreement, along with a copy of ID proof, vaccination record, and any relevant medical/behavioural documentation, from every Pet Parent/Customer before accepting their pet.</li>
+          <li>Collect the signed On-Site Care &amp; Safety form, along with a copy of ID proof, vaccination record, and any relevant medical/behavioural documentation, from every Pet Parent/Customer before accepting their pet.</li>
           <li>Record the emergency contact details and, where the Pet Parent/Customer has provided one, veterinary emergency authorisation.</li>
           <li>Conduct a basic health/condition check of the pet at hand-over and note any pre-existing marks, injuries, or conditions to avoid later disputes.</li>
         </ul>
@@ -112,7 +112,7 @@ export default function SafetyPolicy() {
         <ul className="list-disc pl-5 space-y-1.5 mb-5">
           <li>Monitor boarded pets appropriately throughout the stay, consistent with your declared caretaker capacity.</li>
           <li>Notify the Pet Parent/Customer immediately of any injury, illness, escape, behavioural incident, or emergency involving their pet, and seek prompt veterinary care where needed (using any emergency authorisation provided).</li>
-          <li>Follow the Abandonment Clause set out in the On-Site Care &amp; Safety Agreement if a Pet Parent/Customer cannot be reached after the agreed check-out date — this includes attempting the emergency contact, notifying local police and/or a recognised animal welfare organisation, and never unilaterally selling, harming, abandoning, or euthanising the pet.</li>
+          <li>Follow the Abandonment Clause set out in the On-Site Care &amp; Safety form if a Pet Parent/Customer cannot be reached after the agreed check-out date — this includes attempting the emergency contact, notifying local police and/or a recognised animal welfare organisation, and never unilaterally selling, harming, abandoning, or euthanising the pet.</li>
         </ul>
 
         <p className="font-semibold text-gray-800 mb-2">3.5 Compliance &amp; Prohibited Conduct</p>
@@ -139,7 +139,7 @@ export default function SafetyPolicy() {
         <ul className="list-disc pl-5 space-y-1.5">
           <li>We do not provide physical boarding or direct animal-care services ourselves.</li>
           <li>Verification of a Hospitality Partner/Host's documents and listing does not constitute a guarantee that the Host, hospitality partner, facility, or a specific pet-care outcome is risk-free.</li>
-          <li>We are not a party to, and bear no responsibility for, disputes, injuries, illness, death, or losses arising directly between a Pet Parent/Customer and a Hospitality Partner/Host — these are governed by the On-Site Care &amp; Safety Agreement signed between those two parties, and by the liability terms of our Terms &amp; Conditions.</li>
+          <li>We are not a party to, and bear no responsibility for, disputes, injuries, illness, death, or losses arising directly between a Pet Parent/Customer and a Hospitality Partner/Host — these are governed by the On-Site Care &amp; Safety form signed between those two parties, and by the liability terms of our Terms &amp; Conditions.</li>
           <li>We do not adjudicate individual care disputes; our review process is limited to trust-and-safety evaluation of the Platform (e.g., suspending a listing), not compensating or resolving a specific incident between users.</li>
         </ul>
       </Section>
@@ -149,7 +149,7 @@ export default function SafetyPolicy() {
           This Policy works together with, and should be read alongside: the Terms &amp; Conditions (governing
           the overall platform relationship, liability, and prohibited/permitted pet species), the Privacy Policy
           (governing how personal and pet data is stored, used and protected), the Refund &amp; Cancellation
-          Policy, and the On-Site Care &amp; Safety Agreement (the direct agreement signed between the Pet
+          Policy, and the On-Site Care &amp; Safety form (the direct form signed between the Pet
           Parent/Customer and the Hospitality Partner/Host at check-in). In the event of any conflict between
           this Policy and the Terms &amp; Conditions on a legal or liability matter, the Terms &amp; Conditions
           shall prevail.

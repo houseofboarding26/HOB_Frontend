@@ -355,7 +355,7 @@ export default function BrowseHosts() {
   const [hosts,                 setHosts]                 = useState([])
   const [loadingHosts,          setLoadingHosts]          = useState(true)
   const [query,                 setQuery]                 = useState('')
-  const [locationFilter,        setLocationFilter]        = useState('')
+  const [locationFilter,        setLocationFilter]        = useState(() => searchParams.get('city') || '')
   const [minPrice,              setMinPrice]              = useState('')
   const [maxPrice,              setMaxPrice]              = useState('')
   const [selectedPets,          setSelectedPets]          = useState(() => {
@@ -363,7 +363,10 @@ export default function BrowseHosts() {
     return pet ? [pet] : []
   })
   const [selectedAmenities,     setSelectedAmenities]     = useState([])
-  const [selectedBusinessTypes, setSelectedBusinessTypes] = useState([])
+  const [selectedBusinessTypes, setSelectedBusinessTypes] = useState(() => {
+    const stay = searchParams.get('stay')
+    return stay && BUSINESS_TYPE_KEY[stay] ? [stay] : []
+  })
   const [mobileFiltersOpen,     setMobileFiltersOpen]     = useState(false)
   const [page,                  setPage]                  = useState(1)
   const [totalPages,            setTotalPages]            = useState(1)
@@ -453,14 +456,14 @@ export default function BrowseHosts() {
   return (
     <div className="flex flex-col h-full bg-gray-50">
       {/* ── Top bar ── */}
-      <div className="bg-white border-b border-gray-200 px-5 py-3 sticky top-0 z-10 shrink-0">
+      <div className="bg-white border-b border-gray-200 px-5 py-3 sticky-under-nav z-10 shrink-0">
         <div className="flex items-center gap-3">
           <div className="flex-1 relative max-w-2xl">
             <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
             <input
               value={query}
               onChange={(e) => { setPage(1); setQuery(e.target.value) }}
-              placeholder="Search hosts by name"
+              placeholder="Search hosts by city"
               className="w-full pl-9 pr-4 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-secondary/30 focus:border-secondary"
             />
           </div>

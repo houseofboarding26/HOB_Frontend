@@ -15,24 +15,23 @@ const STATUS_STYLE = {
 }
 
 function normalizeBooking(b) {
-  const pets = Array.isArray(b.pets) ? b.pets : []
-  const petName = pets.map((p) => p.petName || p.name).filter(Boolean).join(', ')
-    || b.petName || b.pet?.name || 'Pet'
-  const petType = pets.map((p) => p.petType || p.species).filter(Boolean).join(', ')
-    || b.petType || b.pet?.type || ''
+  const petName = Array.isArray(b.petNames) && b.petNames.length
+    ? b.petNames.join(', ')
+    : b.petName || b.pet?.name || 'Pet'
 
   return {
     id: b.id || b._id || b.bookingId,
-    customerName: b.customerName || b.customer?.name || b.userName || '—',
+    customerName: b.customer?.name || b.username || b.customerName || b.userName || '—',
     petName,
-    petType,
     checkIn:  b.checkIn  || b.checkInDate  || b.startDate  || '',
     checkOut: b.checkOut || b.checkOutDate || b.endDate    || '',
     status: String(b.status || '').toLowerCase(),
-    total: Number(
-      b.booking_amount ?? b.bookingAmount ?? b.totalAmount ?? b.total ?? b.grandTotal ?? 0
-    ),
-    notes: b.specialInstructions || b.notes || '',
+    total: Number(b.bookingAmount ?? b.booking_amount ?? b.totalAmount ?? b.total ?? b.grandTotal ?? 0),
+    bookingType: b.bookingType || '',
+    cancellationReason: b.cancellationReason || '',
+    notes: b.instructions || b.specialInstructions || b.notes || '',
+    amenities: Array.isArray(b.amenities) ? b.amenities : [],
+    cancellationProtection: Boolean(b.cancellationProtection),
   }
 }
 
@@ -157,16 +156,22 @@ export default function BookingRequests() {
                     <span className="text-2xl">🐾</span>
                   </div>
                   <div>
-                    <p className="font-semibold text-gray-900">
-                      {r.petName}
-                      {r.petType && <span className="font-normal text-gray-500"> ({r.petType})</span>}
-                    </p>
+                    <p className="font-semibold text-gray-900">{r.petName}</p>
                     <p className="text-sm text-gray-500">Owner: {r.customerName}</p>
                     <div className="flex items-center gap-2 mt-1.5 text-sm text-gray-500">
                       <CalendarDays size={14} />
                       <span>{formatDate(r.checkIn)} – {formatDate(r.checkOut)}</span>
                     </div>
+                    {r.bookingType && (
+                      <span className="inline-block mt-1.5 text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full capitalize">{r.bookingType}</span>
+                    )}
                     {r.notes && <p className="text-sm text-gray-400 mt-1 italic">"{r.notes}"</p>}
+                    {r.cancellationReason && (
+                      <p className="text-xs text-red-500 bg-red-50 rounded-lg px-2 py-1 mt-1.5">Reason: {r.cancellationReason}</p>
+                    )}
+                    {r.amenities.length > 0 && (
+                      <p className="text-xs text-gray-500 mt-1">Amenities: {r.amenities.map((a) => a.name || a).join(', ')}</p>
+                    )}
                   </div>
                 </div>
                 <div className="flex flex-col items-end gap-3">

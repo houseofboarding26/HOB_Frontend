@@ -32,7 +32,7 @@ export default function CookieConsent() {
             By clicking "Accept All", you consent to our use of cookies.{' '}
             <a
               href="/privacy"
-              className="underline text-[#F5C842] hover:text-yellow-300 transition-colors"
+              className="underline text-[#E2923A] hover:opacity-80 transition-colors"
             >
               Privacy Policy
             </a>
@@ -47,7 +47,7 @@ export default function CookieConsent() {
           </button>
           <button
             onClick={handleAccept}
-            className="flex-1 sm:flex-none px-5 py-2 rounded-lg bg-[#F5C842] text-gray-900 text-sm font-semibold hover:bg-yellow-400 transition-colors cursor-pointer"
+            className="flex-1 sm:flex-none px-5 py-2 rounded-lg bg-[#E2923A] text-gray-900 text-sm font-semibold hover:bg-[#C9792A] transition-colors cursor-pointer"
           >
             Accept All
           </button>

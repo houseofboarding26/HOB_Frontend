@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="693.057" height="399.345" viewBox="0 0 693.057 399.345" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Ellipse 12" filter="url(#filter0_f_0_4772)">
+<path d="M640.24 346.528C640.24 268.631 609.296 193.924 554.214 138.843C499.132 83.7612 424.426 52.8166 346.528 52.8166C268.631 52.8166 193.924 83.7611 138.843 138.843C83.7612 193.924 52.8166 268.631 52.8166 346.528H103.519C103.519 282.078 129.122 220.268 174.695 174.695C220.268 129.122 282.078 103.519 346.528 103.519C410.979 103.519 472.789 129.122 518.362 174.695C563.935 220.268 589.538 282.078 589.538 346.528H640.24Z" fill="white" fill-opacity="0.25"/>
+</g>
+<defs>
+<filter id="filter0_f_0_4772" x="0" y="0" width="693.057" height="399.345" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="26.4083" result="effect1_foregroundBlur_0_4772"/>
+</filter>
+</defs>
+</svg>

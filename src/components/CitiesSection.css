@@ -1,0 +1,263 @@
+/* ───────────────────────────────────────────────────────────────────────────
+   "Their second home might be around the corner." — Figma HOB 4 / Cities
+   (1440 × 963).  Custom CSS only (no Tailwind).
+   ─────────────────────────────────────────────────────────────────────────── */
+
+.cities {
+  --cities-scale: 1;
+  position: relative;
+  z-index: 2; /* the sleeping cat hangs over the next (orange) section */
+  width: 100%;
+  height: calc(var(--cities-h) * 1px * var(--cities-scale));
+  /* Figma: the Reviews section starts 29px before this one ends; its orange
+     shows through below the cream background, and the pets stand on it */
+  margin-bottom: calc(-29px * var(--cities-scale));
+  background: transparent;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-variation-settings: 'opsz' 14;
+}
+
+/* soft cream gradient with grain (ends where the orange ground starts: y = 934) */
+.cities__bg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: calc(934px * var(--cities-scale));
+  overflow: hidden;
+  background: #fff6ed;
+  pointer-events: none;
+}
+.cities__bg img {
+  position: absolute;
+  left: -20.15%;
+  top: 0;
+  width: 135.36%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+.cities__canvas {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: calc(var(--cities-w) * 1px);
+  height: calc(var(--cities-h) * 1px);
+  transform: translateX(-50%) scale(var(--cities-scale));
+  transform-origin: top center;
+}
+
+.cities--mobile .cities__canvas {
+  left: 0;
+  transform: scale(var(--cities-scale));
+  transform-origin: top left;
+}
+
+/* ── Copy ────────────────────────────────────────────────────────────────── */
+.cities__title { margin: 0; }
+
+.cities__line {
+  position: absolute;
+  display: block;
+  font-family: 'Qifolk', Georgia, serif;
+  font-weight: 400;
+  font-size: 90px;
+  line-height: 108px;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  background-image: linear-gradient(180deg, #df9646 6.68%, #f07d00 99.87%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+.cities__line:nth-child(1) { left: 79px; top: 59px; }
+.cities__line:nth-child(2) { left: 84px; top: 165px; }
+
+.cities__para {
+  position: absolute;
+  left: 85px;
+  top: 321px;
+  width: 1088px;
+  margin: 0;
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 36px;
+  color: #180e04;
+}
+
+.cities__content {
+  position: absolute;
+  left: 85px;
+  top: 441px;
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+  align-items: flex-start;
+}
+
+/* ── City chips ──────────────────────────────────────────────────────────── */
+.cities__chips {
+  display: flex;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cities__chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 26px 14px 22px;
+  border: 1px solid rgba(71, 47, 23, 0.12);
+  border-radius: 999px;
+  color: #472f17;
+  text-decoration: none;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+.cities__chip:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(71, 47, 23, 0.14);
+}
+.cities__chip:focus-visible { outline: 3px solid #472f17; outline-offset: 3px; }
+.cities__chip img { width: 20px; height: 20px; display: block; }
+.cities__chip span {
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 28px;
+  white-space: nowrap;
+}
+
+/* ── Notify card ─────────────────────────────────────────────────────────── */
+.cities__notify {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 28px 32px;
+  border: 1px solid rgba(71, 47, 23, 0.1);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.cities__notify h3 {
+  margin: 0;
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 32px;
+  color: #180e04;
+}
+
+.cities__notify-sub {
+  margin: 0;
+  font-size: 18px;
+  line-height: 26px;
+  color: rgba(24, 14, 4, 0.75);
+}
+
+.cities__form {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cities__form input {
+  box-sizing: border-box;
+  width: 440px;
+  height: 52px;
+  padding: 0 20px;
+  border: 1px solid rgba(71, 47, 23, 0.22);
+  border-radius: 12px;
+  background: #fffdf9;
+  font: 400 18px/26px 'DM Sans', system-ui, sans-serif;
+  font-variation-settings: 'opsz' 14;
+  color: #180e04;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.cities__form input::placeholder { color: rgba(24, 14, 4, 0.45); }
+.cities__form input:focus { border-color: #472f17; box-shadow: 0 0 0 3px rgba(71, 47, 23, 0.15); }
+
+.cities__form button {
+  box-sizing: border-box;
+  width: 205px;
+  height: 52px;
+  padding: 16px 24px;
+  border: 1px solid #eaeaea;
+  border-radius: 12px;
+  background: #472f17;
+  box-shadow: 0 8px 24px 1px rgba(72, 48, 24, 0.2), 0 2px 6px rgba(42, 26, 12, 0.1);
+  font: 500 16px/19.2px 'DM Sans', system-ui, sans-serif;
+  font-variation-settings: 'opsz' 14;
+  color: #fff6ed;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.cities__form button:hover { transform: translateY(-2px); }
+.cities__form button:disabled { opacity: 0.7; cursor: progress; }
+
+.cities__note {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: rgba(24, 14, 4, 0.55);
+}
+
+/* ── Animated illustrations (GIF loops from Figma) ───────────────────────── */
+.cities__critter {
+  position: absolute;
+  display: block;
+  max-width: none;
+  pointer-events: none;
+  user-select: none;
+}
+.cities__hamster { left: 1243px; top: 0; width: 115.941px; height: 355px; }
+.cities__dog { left: 1008px; top: 697px; width: 389.58px; height: 244px; transform: scaleX(-1); }
+.cities__cat { left: 84px; top: 850px; width: 240.584px; height: 202.091px; }
+
+/* ── Mobile — Figma "Cities – mobile" (430 × 933) ────────────────────────── */
+.cities--mobile { margin-bottom: 0; }
+.cities--mobile .cities__bg { height: 100%; }
+.cities--mobile .cities__bg img { left: -19.93%; width: 145.83%; }
+
+.cities--mobile .cities__line {
+  font-size: 46px;
+  line-height: 48px;
+  letter-spacing: 0.3446px;
+}
+.cities--mobile .cities__line:nth-child(1) { left: 20px; top: 80px; }
+.cities--mobile .cities__line:nth-child(2) { left: 20px; top: 125px; }
+.cities--mobile .cities__line:nth-child(3) { left: 20px; top: 170px; }
+
+.cities--mobile .cities__para {
+  left: 20px;
+  top: 234px;
+  width: 390px;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.cities--mobile .cities__content {
+  left: 20px;
+  top: 370px;
+  width: 390px;
+  gap: 40px;
+}
+
+.cities--mobile .cities__chips { flex-wrap: wrap; gap: 8px; }
+.cities--mobile .cities__chip { gap: 8px; padding: 10px 18px 10px 14px; }
+.cities--mobile .cities__chip img { width: 18px; height: 18px; }
+.cities--mobile .cities__chip span { font-size: 16px; line-height: 20px; }
+
+.cities--mobile .cities__notify { width: 100%; padding: 20px; }
+.cities--mobile .cities__notify h3 { font-size: 20px; line-height: 26px; }
+.cities--mobile .cities__notify-sub { font-size: 16px; line-height: 24px; }
+.cities--mobile .cities__form { flex-direction: column; width: 100%; }
+.cities--mobile .cities__form input { width: 100%; height: 48px; padding: 0 20px 0 16px; font-size: 14px; line-height: 20px; }
+.cities--mobile .cities__form button { width: 100%; height: 48px; }
+
+.cities--mobile .cities__hamster { left: 344px; top: 3px; width: 65.971px; height: 201.996px; }
+.cities--mobile .cities__dog { left: 219px; top: 814px; width: 194.79px; height: 122px; }

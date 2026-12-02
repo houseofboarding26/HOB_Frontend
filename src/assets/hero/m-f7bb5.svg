@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="276.182" height="300.09" viewBox="0 0 276.182 300.09" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="brown dog shadow" filter="url(#filter0_f_0_5516)">
+<path d="M110.662 61.1799L70.6151 44.0015H44.0015L49.3242 208.298L61.9974 219.53L76.6982 230.542L80.7536 244.637L88.104 256.089H99.2564V247.059L103.819 230.542L121.054 235.166H135.502L144.373 230.542L165.157 219.53L174.788 228.119H187.208V216.006L174.788 196.845L176.795 186.126L185.316 176.446L201.605 159.726L226.667 150.705L232.18 121.224L211.646 109.852H193.544L181.102 97.4634L166.984 92.4032L135.927 80.7428L121.054 76.5965L110.662 61.1799Z" fill="black" fill-opacity="0.35"/>
+</g>
+<defs>
+<filter id="filter0_f_0_5516" x="-4.76837e-07" y="0" width="276.182" height="300.09" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="22.0008" result="effect1_foregroundBlur_0_5516"/>
+</filter>
+</defs>
+</svg>

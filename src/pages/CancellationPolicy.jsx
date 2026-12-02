@@ -67,7 +67,7 @@ export default function CancellationPolicy() {
 
       <Section n={4} title="Cancellation by a Hospitality Partner/Host">
         <ul className="list-disc pl-5 space-y-1.5">
-          <li>If a Hospitality Partner/Host cancels a confirmed Booking for any reason, the Pet Parent/Customer is entitled to a full refund of the amount paid.</li>
+          <li> ⁠If a Hospitality Partner/Host request cancellation for a confirmed Booking, the Pet Parent/Customer is entitled to a full refund of the amount paid, except where the cancellation is reasonably necessary due to a genuine safety, legal, animal welfare, or material-disclosure issue caused by the Pet Parent/Customer. Specifically, the Host reserves the right to decline or cancel a Booking if the Pet Parent/Customer.</li>
           <li>Where reasonably possible, House of Boarding will attempt to help the Pet Parent/Customer find an alternative Hospitality Partner/Host for the same dates.</li>
           <li>Repeated cancellations by a Hospitality Partner/Host without valid cause may result in a lower internal trust score, removal of verification and other badges, additional review, or suspension from the Platform, independent of the rating-based commission slab.</li>
         </ul>

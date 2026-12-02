@@ -1,25 +1,96 @@
-// Shared shell for the static legal pages (Privacy, Terms, Cancellation).
-// Keeps a consistent header band + content card across all of them.
+import { Children, isValidElement, useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
+import grain from '../assets/photos/grain.jpg'
+import heart from '../assets/hero/heart-gold.png'
+import './LegalPage.css'
+
+// Shared shell for the static legal pages (Privacy, Terms, Cancellation, Safety).
+// Brand hero on top, a sticky "On this page" index on the left and the policy
+// itself on the right.  Sections are the <Section> children; the index is built from them.
 export default function LegalPage({ title, subtitle, lastUpdated, children }) {
+  const items = Children.toArray(children)
+  const sections = items.filter((c) => isValidElement(c) && c.type === Section)
+  const intro = items.filter((c) => !(isValidElement(c) && c.type === Section) && !sections.includes(c))
+  const [active, setActive] = useState(sections[0]?.props.n)
+
+  // policy pages only: the header bar turns solid white over the dark hero
+  useEffect(() => {
+    document.documentElement.classList.add('nav-white')
+    return () => document.documentElement.classList.remove('nav-white')
+  }, [])
+
+  // highlight the section that is currently being read
+  useEffect(() => {
+    const els = sections.map((s) => document.getElementById(`legal-s-${s.props.n}`)).filter(Boolean)
+    if (!els.length) return undefined
+    const io = new IntersectionObserver(
+      (entries) => {
+        const hit = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0]
+        if (hit) setActive(Number(hit.target.dataset.n))
+      },
+      { rootMargin: '-25% 0px -65% 0px' },
+    )
+    els.forEach((el) => io.observe(el))
+    return () => io.disconnect()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [children])
+
+  const go = (e, n) => {
+    e.preventDefault()
+    document.getElementById(`legal-s-${n}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+
   return (
-    <div className="bg-gray-50 min-h-full">
-      {/* Header band */}
-      <div className="bg-secondary relative overflow-hidden">
-        <div className="absolute -top-16 -right-16 w-60 h-60 bg-primary/15 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative max-w-3xl mx-auto px-5 sm:px-6 py-12">
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-white">{title}</h1>
-          {subtitle && <p className="text-white/70 text-sm mt-2 max-w-xl">{subtitle}</p>}
-          {lastUpdated && (
-            <p className="text-white/50 text-xs mt-4">Last updated: {lastUpdated}</p>
-          )}
+    <div className="legal">
+      {/* ── Hero ── */}
+      <header className="legal__hero layout-hero">
+        <img className="legal__grain" src={grain} alt="" draggable="false" />
+        <img className="legal__heart legal__heart--a" src={heart} alt="" draggable="false" />
+        <img className="legal__heart legal__heart--b" src={heart} alt="" draggable="false" />
+        <div className="legal__hero-inner">
+          <span className="legal__eyebrow">House of Boarding · Policy</span>
+          <h1 className="legal__title">{title}</h1>
+          {subtitle && <p className="legal__subtitle">{subtitle}</p>}
+          {lastUpdated && <span className="legal__updated">Last updated: {lastUpdated}</span>}
         </div>
+      </header>
+
+      {/* ── Body ── */}
+      <div className="legal__body">
+        <aside className="legal__toc" aria-label="On this page">
+          <p className="legal__toc-title">On this page</p>
+          <ol>
+            {sections.map((s) => (
+              <li key={s.props.n}>
+                <a
+                  href={`#legal-s-${s.props.n}`}
+                  className={active === s.props.n ? 'is-active' : ''}
+                  onClick={(e) => go(e, s.props.n)}
+                >
+                  <span>{s.props.n}</span>
+                  {s.props.title}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </aside>
+
+        <article className="legal__content">
+          {intro.length > 0 && <div className="legal__intro">{intro}</div>}
+          {sections}
+
+          <div className="legal__help">
+            <div>
+              <strong>Questions about this policy?</strong>
+              <span>Write to us and a real person will reply.</span>
+            </div>
+            <a href="mailto:support@houseofboarding.com">support@houseofboarding.com</a>
+          </div>
+        </article>
       </div>
 
-      {/* Content card */}
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
-        <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 sm:p-9">
-          {children}
-        </div>
+      <div className="legal__back">
+        <Link to="/">← Back to home</Link>
       </div>
     </div>
   )
@@ -28,12 +99,12 @@ export default function LegalPage({ title, subtitle, lastUpdated, children }) {
 // A numbered section with a heading and body text.
 export function Section({ n, title, children }) {
   return (
-    <section className="mb-7 last:mb-0">
-      <h2 className="text-lg font-bold text-gray-900 mb-2.5">
-        {n != null && <span className="text-secondary">{n}. </span>}
+    <section id={`legal-s-${n}`} data-n={n} className="legal__section">
+      <h2>
+        {n != null && <span className="legal__num">{n}</span>}
         {title}
       </h2>
-      <div className="text-gray-600 text-sm leading-relaxed space-y-3">{children}</div>
+      <div className="legal__text">{children}</div>
     </section>
   )
 }
