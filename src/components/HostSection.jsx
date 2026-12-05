@@ -14,7 +14,7 @@ import phone from '../assets/host/phone.svg'
 const MIN_SCALE = 0.5
 const MAX_SCALE = 1.3
 
-const POINTS = ['Zero onboarding fee', '0% commission for your first 3 months', 'Paid every 15 days']
+const POINTS = ['Zero onboarding fee', '0% commission for your first 3 months', 'Seamless earnings']
 const PHONE = '+91 74989 59039'
 
 export default function HostSection() {
