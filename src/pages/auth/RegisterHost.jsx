@@ -1,13 +1,14 @@
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { toast } from 'react-hot-toast'
 import { useAuth } from '../../context/AuthContext'
+import { markHostIntent } from '../../services/authService'
 import { Eye, EyeOff, UserPlus, Home, Star, Shield, IndianRupee } from 'lucide-react'
 import hobLogo from '../../assets/hob-logo.png'
 
 export default function RegisterHost() {
-  const { register: registerUser, loading } = useAuth()
+  const { register: registerUser, loading, user: sessionUser, startBecomeHost } = useAuth()
   const navigate = useNavigate()
   const [showPassword, setShowPassword] = useState(false)
   const [showConfirm, setShowConfirm] = useState(false)
@@ -37,9 +38,13 @@ export default function RegisterHost() {
 
   const onSubmit = async (data) => {
     try {
-      const user = await registerUser({ ...data, role: 'host' })
+      // the account starts as a customer; it becomes a host once the property form is submitted
+      const user = await registerUser(data)
       toast.success(`Welcome to House of boarding, ${user.name}! Let's set up your host profile.`)
-      navigate('/host/dashboard')
+      // New account has no listing yet → go straight to the property form; remember
+      // the intent so a later login resumes here until the profile is created.
+      markHostIntent(user.id)
+      navigate('/become-host')
     } catch (err) {
       toast.error(err.message || 'Registration failed')
     }
@@ -51,6 +56,9 @@ export default function RegisterHost() {
         ? 'border-red-400 bg-red-50 focus:ring-2 focus:ring-red-200'
         : 'border-gray-200 bg-white focus:border-secondary focus:ring-2 focus:ring-secondary/20'
     }`
+
+  // already signed in → host: dashboard, customer: property form (never the signup form)
+  if (sessionUser && localStorage.getItem('token')) return <Navigate to={startBecomeHost()} replace />
 
   return (
     <div className="min-h-screen flex">

@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import useIsMobile from '../hooks/useIsMobile'
+import { useAuth } from '../context/AuthContext'
 import { gsap, ScrollTrigger } from '../utils/gsap'
 import './HostSection.css'
 
@@ -18,6 +19,7 @@ const PHONE = '+91 74989 59039'
 
 export default function HostSection() {
   const mobile = useIsMobile()
+  const { startBecomeHost } = useAuth()
   const ref = useRef(null)
   const size = mobile ? { w: 430, h: 1394 } : { w: 1440, h: 1097 }
 
@@ -79,7 +81,7 @@ export default function HostSection() {
           ))}
         </ul>
 
-        <Link to="/register/host" className="host__cta">Become a Host →</Link>
+        <Link to={startBecomeHost()} className="host__cta">Become a Host →</Link>
 
         <p className="host__call">
           <img src={phone} alt="" draggable="false" />

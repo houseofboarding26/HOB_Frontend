@@ -146,7 +146,7 @@ export default function CitiesSection() {
 
         <img className="cities__critter cities__hamster" src={hamster} alt="" draggable="false" />
         <img className="cities__critter cities__dog" src={dog} alt="" draggable="false" />
-        {!mobile && <img className="cities__critter cities__cat" src={cat} alt="" draggable="false" />}
+        <img className="cities__critter cities__cat" src={cat} alt="" draggable="false" />
       </div>
 
     </section>

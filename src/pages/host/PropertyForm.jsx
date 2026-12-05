@@ -4,6 +4,7 @@ import { toast } from 'react-hot-toast'
 import axios from 'axios'
 import { useAuth } from '../../context/AuthContext'
 import { resolveHostIdForUser } from '../../services/hostService'
+import { clearHostIntent } from '../../services/authService'
 
 const API_BASE = ''
 import {
@@ -1118,6 +1119,7 @@ export default function PropertyForm() {
         }
         // Form submitted → promote the user to host so the dashboard/sidebar unlocks.
         if (user?.role !== 'host') setRole('host')
+        clearHostIntent(user?.id)
         navigate('/host/dashboard')
       } catch (err) {
         const errData = err.response?.data

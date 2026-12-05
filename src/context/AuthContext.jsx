@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { toast } from 'react-hot-toast'
-import { logout as apiLogout, userFromToken, roleHome, fetchUserById, register as apiRegister, login as apiLogin, getTokenExpiry, isTokenExpired } from '../services/authService'
+import { logout as apiLogout, userFromToken, landingFor, normalizeRole, fetchUserById, register as apiRegister, login as apiLogin, getTokenExpiry, isTokenExpired } from '../services/authService'
 
 const AuthContext = createContext(null)
 
@@ -25,9 +25,27 @@ export function AuthProvider({ children }) {
         id: data.userId,
         role: data.role || 'customer',
       })
-      // Enrich with the real name/avatar from the backend (background).
-      refreshUser(saved.id)
-      return saved
+      // The backend profile is authoritative for the role at login time (the login
+      // response alone can omit it or label it differently), so wait for it — the
+      // redirect that follows depends on it. Also pulls the real name/avatar.
+      const fresh = await refreshUser(saved.id, { syncRole: true })
+      let role = normalizeRole(fresh?.role || saved.role) || 'customer'
+      // A customer-role account that already owns a host listing is a host.
+      if (role === 'customer') {
+        let hint = null
+        try { hint = JSON.parse(localStorage.getItem(`hostProperty_${saved.id}`) || 'null') } catch { /* ignore */ }
+        const hostId = fresh?.hostId ?? fresh?.host?.id ?? fresh?.host?._id ?? hint?.hostId
+        if (hostId) {
+          role = 'host'
+          setUser((prev) => {
+            const merged = { ...prev, role: 'host', hostId }
+            localStorage.setItem('user', JSON.stringify(merged))
+            return merged
+          })
+          localStorage.setItem('role', 'host')
+        }
+      }
+      return { ...saved, name: fresh?.name || saved.name, role }
     } catch (err) {
       const msg =
         err?.response?.data?.message ||
@@ -87,12 +105,16 @@ export function AuthProvider({ children }) {
   }
 
   // "Become a Host" destination for the current visitor:
-  //  • already logged in (token + user) → the standalone property setup form
-  //    (no dashboard/sidebar). The role is NOT changed here — the user only
-  //    becomes a host after they actually submit the form.
-  //  • guest → the host signup form.
+  //  • guest                 → the host signup form;
+  //  • logged-in host        → their host dashboard (never the signup/login pages again);
+  //  • logged-in admin       → the admin panel;
+  //  • logged-in customer    → the standalone property setup form (no dashboard). The role
+  //    is NOT changed here — they only become a host once they submit that form.
   const startBecomeHost = () => {
     if (!user || !localStorage.getItem('token')) return '/register/host'
+    const role = normalizeRole(user.role)
+    if (role === 'host') return '/host/dashboard'
+    if (role === 'admin') return '/admin/dashboard'
     return '/become-host'
   }
 
@@ -107,7 +129,7 @@ export function AuthProvider({ children }) {
       id,
       name: userData.name || claims.name,
       email: userData.email || claims.email,
-      role: userData.role || claims.role || 'customer',
+      role: normalizeRole(userData.role || claims.role) || 'customer',
     }
     // Persist token, id and role individually so they can be read back
     // anywhere via localStorage, plus the full user object for the UI.
@@ -160,11 +182,11 @@ export function AuthProvider({ children }) {
           email: fresh.email || prev?.email,
           avatar: fresh.avatar || prev?.avatar,
           hostId: freshHostId ?? prev?.hostId,
-          ...(syncRole && fresh.role ? { role: fresh.role } : {}),
+          ...(syncRole && fresh.role ? { role: normalizeRole(fresh.role) } : {}),
         }
         localStorage.setItem('user', JSON.stringify(merged))
         if (merged.id != null) localStorage.setItem('userId', String(merged.id))
-        if (syncRole && fresh.role) localStorage.setItem('role', fresh.role)
+        if (syncRole && fresh.role) localStorage.setItem('role', normalizeRole(fresh.role))
         return merged
       })
       return fresh
@@ -206,7 +228,7 @@ export function AuthProvider({ children }) {
     refreshUser(saved.id, { syncRole: true }).then((fresh) => {
       const postRedirect = localStorage.getItem('postLoginRedirect')
       localStorage.removeItem('postLoginRedirect')
-      navigate(postRedirect || roleHome(fresh?.role || saved.role), { replace: true })
+      navigate(postRedirect || landingFor({ ...saved, role: fresh?.role || saved.role }), { replace: true })
     })
   }, [])
 

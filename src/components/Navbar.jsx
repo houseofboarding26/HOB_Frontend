@@ -1,7 +1,8 @@
 import { useState, useRef, useEffect } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
-import { LogOut, User, ChevronDown, X } from 'lucide-react'
+import { LogOut, User, ChevronDown, X, LayoutDashboard } from 'lucide-react'
+import { normalizeRole } from '../services/authService'
 import Avatar from './Avatar'
 import hobLogo from '../assets/header-logo.svg'
 import './Navbar.css'
@@ -22,17 +23,30 @@ const OFFWHITE = '#FFF6ED'
 const ORANGE = '#E2923A'
 const NUM_ORANGE = '#ff812c'
 
-function CustomerMenu({ user, logout }) {
+const DASHBOARD_BY_ROLE = {
+  host: { to: '/host/dashboard', label: 'Host Dashboard' },
+  admin: { to: '/admin/dashboard', label: 'Admin Dashboard' },
+}
+
+// Avatar dropdown. Customers get "View Profile" + "Logout" (as on desktop); hosts and
+// admins get their dashboard + "Logout". `hover` opens it on mouse-over (desktop only).
+function AccountMenu({ user, logout, hover = true }) {
   const [open, setOpen] = useState(false)
   const ref = useRef(null)
   const navigate = useNavigate()
+  const role = normalizeRole(user.role)
+  const dash = DASHBOARD_BY_ROLE[role]
 
   useEffect(() => {
     const handler = (e) => {
       if (ref.current && !ref.current.contains(e.target)) setOpen(false)
     }
     document.addEventListener('mousedown', handler)
-    return () => document.removeEventListener('mousedown', handler)
+    document.addEventListener('touchstart', handler)
+    return () => {
+      document.removeEventListener('mousedown', handler)
+      document.removeEventListener('touchstart', handler)
+    }
   }, [])
 
   const handleLogout = () => {
@@ -41,11 +55,21 @@ function CustomerMenu({ user, logout }) {
     navigate('/')
   }
 
+  const item = 'flex w-full items-center gap-2.5 px-4 py-2.5 text-sm text-left transition-colors hover:bg-[#FFF6ED]'
+
   return (
-    <div ref={ref} className="relative"
-      onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
+    <div
+      ref={ref}
+      className="relative"
+      onMouseEnter={hover ? () => setOpen(true) : undefined}
+      onMouseLeave={hover ? () => setOpen(false) : undefined}
+    >
       <button
+        type="button"
         onClick={() => setOpen((v) => !v)}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-label="Account menu"
         className="flex items-center gap-1.5 text-sm transition-colors px-2 py-1.5 rounded-lg"
         style={{ color: BROWN, fontFamily: 'var(--font-hob-body)' }}
       >
@@ -55,20 +79,26 @@ function CustomerMenu({ user, logout }) {
       </button>
       {open && (
         <div className="absolute right-0 mt-1 w-52 bg-white rounded-xl shadow-lg py-1.5 z-50"
-          style={{ border: `1px solid ${OFFWHITE}` }}>
+          style={{ border: `1px solid ${OFFWHITE}` }} role="menu">
           <div className="px-4 py-2 sm:hidden" style={{ borderBottom: `1px solid ${OFFWHITE}` }}>
             <p className="text-sm font-semibold truncate" style={{ color: BROWN }}>{user.name}</p>
             {user.email && <p className="text-xs text-gray-400 truncate">{user.email}</p>}
           </div>
-          <Link to="/profile" onClick={() => setOpen(false)}
-            className="flex items-center gap-2.5 px-4 py-2.5 text-sm transition-colors hover:bg-[#FFF6ED]"
-            style={{ color: BROWN, fontFamily: 'var(--font-hob-body)' }}>
-            <User size={15} style={{ color: ORANGE }} />
-            View Profile
-          </Link>
-          <button onClick={handleLogout}
-            className="w-full flex items-center gap-2.5 px-4 py-2.5 text-sm hover:bg-[#FFF6ED] transition-colors"
-            style={{ color: BROWN, fontFamily: 'var(--font-hob-body)' }}>
+          {dash ? (
+            <Link to={dash.to} onClick={() => setOpen(false)} className={item}
+              style={{ color: BROWN, fontFamily: 'var(--font-hob-body)' }} role="menuitem">
+              <LayoutDashboard size={15} style={{ color: ORANGE }} />
+              {dash.label}
+            </Link>
+          ) : (
+            <Link to="/profile" onClick={() => setOpen(false)} className={item}
+              style={{ color: BROWN, fontFamily: 'var(--font-hob-body)' }} role="menuitem">
+              <User size={15} style={{ color: ORANGE }} />
+              View Profile
+            </Link>
+          )}
+          <button type="button" onClick={handleLogout} className={item}
+            style={{ color: BROWN, fontFamily: 'var(--font-hob-body)' }} role="menuitem">
             <LogOut size={15} style={{ color: ORANGE }} />
             Logout
           </button>
@@ -186,14 +216,38 @@ export default function Navbar({ overlay = false, solid = false }) {
             >
               Find a stay
             </Link>
-            <Link
-              to="/login"
-              onClick={() => setMobileOpen(false)}
-              className="flex items-center gap-2 h-12 text-base font-medium transition-opacity hover:opacity-60"
-              style={{ color: BROWN, fontFamily: 'var(--font-hob-body)' }}
-            >
-              Log in <span>→</span>
-            </Link>
+            {user ? (
+              <div className="flex flex-col items-center gap-1">
+                <p className="text-sm font-medium" style={{ color: 'rgba(71,47,23,0.6)', fontFamily: 'var(--font-hob-body)' }}>
+                  Signed in as {user.name}
+                </p>
+                <Link
+                  to={DASHBOARD_BY_ROLE[normalizeRole(user.role)]?.to || '/profile'}
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center gap-2 h-11 text-base font-medium transition-opacity hover:opacity-60"
+                  style={{ color: BROWN, fontFamily: 'var(--font-hob-body)' }}
+                >
+                  {DASHBOARD_BY_ROLE[normalizeRole(user.role)]?.label || 'View Profile'} <span>→</span>
+                </Link>
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  className="flex items-center gap-2 h-11 text-base font-medium transition-opacity hover:opacity-60"
+                  style={{ color: BROWN, fontFamily: 'var(--font-hob-body)' }}
+                >
+                  <LogOut size={16} style={{ color: ORANGE }} /> Log out
+                </button>
+              </div>
+            ) : (
+              <Link
+                to="/login"
+                onClick={() => setMobileOpen(false)}
+                className="flex items-center gap-2 h-12 text-base font-medium transition-opacity hover:opacity-60"
+                style={{ color: BROWN, fontFamily: 'var(--font-hob-body)' }}
+              >
+                Log in <span>→</span>
+              </Link>
+            )}
             <p className="text-xs font-medium uppercase tracking-[0.96px] mt-1"
               style={{ color: 'rgba(71,47,23,0.55)', fontFamily: 'var(--font-hob-body)' }}>
               Pet boarding, across India
@@ -221,14 +275,14 @@ export default function Navbar({ overlay = false, solid = false }) {
 
           <div className="hob-nav__actions">
             {user ? (
-              user.role === 'customer' ? (
+              normalizeRole(user.role) === 'customer' ? (
                 <>
-                  <CustomerMenu user={user} logout={logout} />
+                  <AccountMenu user={user} logout={logout} />
                   <Link to="/hosts" className="hob-nav__cta">Find a stay</Link>
                 </>
               ) : (
                 <>
-                  <Link to={ROLE_DASHBOARD[user.role] || '/'}
+                  <Link to={ROLE_DASHBOARD[normalizeRole(user.role)] || '/'}
                     className="flex items-center gap-2 text-sm transition-opacity hover:opacity-80"
                     style={{ color: BROWN, fontFamily: 'var(--font-hob-body)' }}>
                     <Avatar name={user.name} src={user.avatar} className="w-8 h-8 rounded-full text-xs shrink-0" />
@@ -271,8 +325,11 @@ export default function Navbar({ overlay = false, solid = false }) {
 
           <div className="flex-1" />
 
-          {/* Find a stay — hidden when menu open */}
-          {!mobileOpen && (
+          {/* Logged in → avatar + account dropdown (profile / dashboard, logout);
+              guest → "Find a stay". Hidden while the full-screen menu is open. */}
+          {!mobileOpen && (user ? (
+            <AccountMenu user={user} logout={logout} hover={false} />
+          ) : (
             <Link
               to="/hosts"
               className="inline-flex items-center justify-center font-medium rounded-[8px] transition-opacity hover:opacity-85"
@@ -289,7 +346,7 @@ export default function Navbar({ overlay = false, solid = false }) {
             >
               Find a stay
             </Link>
-          )}
+          ))}
 
           {/* Hamburger / X */}
           <button

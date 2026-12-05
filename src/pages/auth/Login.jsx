@@ -3,15 +3,9 @@ import { useForm } from 'react-hook-form'
 import { Link, useNavigate, useLocation } from 'react-router-dom'
 import { toast } from 'react-hot-toast'
 import { useAuth } from '../../context/AuthContext'
-import { startGoogleLogin } from '../../services/authService'
+import { startGoogleLogin, landingFor } from '../../services/authService'
 import { Eye, EyeOff, LogIn, Shield, Star, Clock } from 'lucide-react'
 import hobLogo from '../../assets/hob-logo.png';
-
-const ROLE_DASHBOARD = {
-  customer: '/',
-  host: '/host/dashboard',
-  admin: '/admin/dashboard',
-}
 
 function GoogleIcon() {
   return (
@@ -39,7 +33,7 @@ export default function Login() {
       // (e.g. a host page where they clicked "Book Now").
       const redirect = location.state?.from || localStorage.getItem('postLoginRedirect')
       localStorage.removeItem('postLoginRedirect')
-      navigate(redirect || ROLE_DASHBOARD[user.role] || '/', { replace: true })
+      navigate(redirect || landingFor(user), { replace: true })
     } catch (err) {
       toast.error(err.message || 'Login failed')
     }

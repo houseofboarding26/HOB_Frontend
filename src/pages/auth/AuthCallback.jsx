@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
-import { userFromToken, roleHome } from '../../services/authService'
+import { userFromToken, landingFor } from '../../services/authService'
 
 export default function AuthCallback() {
   const [params] = useSearchParams()
@@ -34,7 +34,7 @@ export default function AuthCallback() {
       // from the backend, then redirect by role: admin → admin panel,
       // host → host dashboard, customer → website home.
       refreshUser(saved.id, { syncRole: true }).then((fresh) => {
-        navigate(redirect || roleHome(fresh?.role || saved.role), { replace: true })
+        navigate(redirect || landingFor({ ...saved, role: fresh?.role || saved.role }), { replace: true })
       })
     } else {
       setError('No token received. Please try logging in again.')
