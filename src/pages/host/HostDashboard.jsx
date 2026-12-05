@@ -6,8 +6,7 @@ import { useAuth } from '../../context/AuthContext'
 import { resolveHostIdForUser, saveHostHint } from '../../services/hostService'
 import { EMERGENCY_BOARDING_PRICE } from '../../config/pricing'
 import { formatDate } from '../../utils/formatDate'
-import { mockHostRequests } from '../../mock/data'
-import { DollarSign, CheckCircle, ChevronRight, PawPrint, EyeOff, Eye } from 'lucide-react'
+import { ChevronRight, PawPrint, EyeOff, Eye } from 'lucide-react'
 
 const AMENITY_ICONS = {
   swimming: '🏊', extra_walks: '🦮', play_area: '🎾', '24/7_CCTV': '📷',
@@ -85,8 +84,6 @@ export default function HostDashboard() {
     return () => { cancelled = true }
   }, [user?.id])
 
-  const confirmed = mockHostRequests.filter(r => r.status === 'confirmed').length
-  const earnings  = mockHostRequests.filter(r => r.status === 'confirmed').reduce((s, r) => s + r.total, 0)
   const services  = hostData ? buildServicesFromAPI(hostData) : []
   const amenities = hostData?.amenities || []
   const pets      = (hostData?.boardingOfPets || []).map(p => p === 'smallPet' ? 'Small Pets' : p + 's')
@@ -333,24 +330,6 @@ export default function HostDashboard() {
           </Link>
         </div>
       )}
-
-      {/* ── Stat cards ── */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 mb-6 sm:mb-8">
-        {[
-          { icon: CheckCircle,  label: 'Confirmed',  value: confirmed,        color: 'bg-success/10 text-success'   },
-          { icon: DollarSign,   label: 'This Month', value: `₹${earnings}`,   color: 'bg-secondary/10 text-secondary' },
-        ].map(({ icon: Icon, label, value, color }) => (
-          <div key={label} className="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm flex items-center gap-4">
-            <div className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 ${color}`}>
-              <Icon size={22} />
-            </div>
-            <div>
-              <p className="text-xl font-bold text-gray-900">{value}</p>
-              <p className="text-sm text-gray-500">{label}</p>
-            </div>
-          </div>
-        ))}
-      </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
 

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import logo from '../assets/closing/footer-logo.svg'
+import { useAuth } from '../context/AuthContext'
 import './HomeFooter.css'
 
 const COLUMNS = [
@@ -15,7 +16,7 @@ const COLUMNS = [
   {
     title: 'HOSTS',
     links: [
-      { label: 'Become a Host', to: '/register/host' },
+      { label: 'Become a Host', becomeHost: true },
       { label: 'Host FAQ', to: '/#faq' },
     ],
   },
@@ -35,6 +36,7 @@ const COLUMNS = [
 ]
 
 export default function HomeFooter() {
+  const { startBecomeHost } = useAuth()
   return (
     <footer className="hfoot">
       <div className="hfoot__inner">
@@ -54,8 +56,8 @@ export default function HomeFooter() {
               <ul>
                 {c.links.map((l) => (
                   <li key={l.label}>
-                    {l.to
-                      ? <Link to={l.to}>{l.label}</Link>
+                    {l.to || l.becomeHost
+                      ? <Link to={l.becomeHost ? startBecomeHost() : l.to}>{l.label}</Link>
                       : <a href={l.href}>{l.label}</a>}
                   </li>
                 ))}

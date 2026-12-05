@@ -67,7 +67,30 @@ export default function CancellationPolicy() {
 
       <Section n={4} title="Cancellation by a Hospitality Partner/Host">
         <ul className="list-disc pl-5 space-y-1.5">
-          <li> ⁠If a Hospitality Partner/Host request cancellation for a confirmed Booking, the Pet Parent/Customer is entitled to a full refund of the amount paid, except where the cancellation is reasonably necessary due to a genuine safety, legal, animal welfare, or material-disclosure issue caused by the Pet Parent/Customer. Specifically, the Host reserves the right to decline or cancel a Booking if the Pet Parent/Customer.</li>
+          <li>
+            If a Hospitality Partner/Host request cancellation for a confirmed Booking, the Pet Parent/Customer is
+            entitled to a full refund of the amount paid, except where the cancellation is reasonably necessary due
+            to a genuine safety, legal, animal welfare, or material-disclosure issue caused by the Pet
+            Parent/Customer. Specifically, the Host reserves the right to decline or cancel a Booking if the Pet
+            Parent/Customer:
+            <ul className="list-[circle] pl-5 mt-2 space-y-1.5">
+              <li>Engages in abusive, threatening, or intimidating behavior toward the Host or staff;</li>
+              <li>
+                Refuses to disclose relevant pet behavioral history or provides false or incomplete vaccination and
+                health records;
+              </li>
+              <li>Attempts to bring an unauthorized or undisclosed pet without prior consent;</li>
+              <li>Refuses to comply with agreed check-in or property safety requirements.</li>
+            </ul>
+            <p className="mt-2">
+              or similar to this, only 30% booking amount is refundable to the pet parent/customer.
+            </p>
+            <p className="mt-2">
+              If the Host request for a cancel due to an unforeseen emergency that renders the premises unsafe or
+              uninhabitable, the Host retains the right to request cancel for safety reasons, and the Pet
+              Parent/Customer will receive a full refund of the amount paid.
+            </p>
+          </li>
           <li>Where reasonably possible, House of Boarding will attempt to help the Pet Parent/Customer find an alternative Hospitality Partner/Host for the same dates.</li>
           <li>Repeated cancellations by a Hospitality Partner/Host without valid cause may result in a lower internal trust score, removal of verification and other badges, additional review, or suspension from the Platform, independent of the rating-based commission slab.</li>
         </ul>

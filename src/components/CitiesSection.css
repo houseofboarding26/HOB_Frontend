@@ -261,3 +261,7 @@
 
 .cities--mobile .cities__hamster { left: 344px; top: 3px; width: 65.971px; height: 201.996px; }
 .cities--mobile .cities__dog { left: 219px; top: 814px; width: 194.79px; height: 122px; }
+
+/* mobile: the sleeping cat (desktop art at 50 %) lies on the same ground line as the dog,
+   its tail hanging over into the next (orange) section like on desktop */
+.cities--mobile .cities__cat { left: 24px; top: 891px; width: 120.3px; height: 101px; }

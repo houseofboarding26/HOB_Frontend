@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { useParams, useNavigate, useLocation } from 'react-router-dom'
+import { useParams, useNavigate, useLocation, useSearchParams } from 'react-router-dom'
 import axios from 'axios'
 import { normalizeHost } from '../../utils/normalizeHost'
 import Avatar from '../../components/Avatar'
@@ -151,6 +151,7 @@ export default function HostDetail() {
   const navigate = useNavigate()
   const location = useLocation()
   const { user } = useAuth()
+  const [searchParams, setSearchParams] = useSearchParams()
 
   const [host,           setHost]           = useState(location.state?.host || null)
   const [loading,        setLoading]        = useState(true)
@@ -206,6 +207,20 @@ export default function HostDetail() {
 
     return () => { cancelled = true }
   }, [id])
+
+  // A guest pressed "Book Now", signed in and was sent back here with ?book=1 →
+  // carry on to the next step (the booking flow, which asks them to create a pet
+  // profile if they have none) instead of making them press "Book Now" again.
+  const wantsBook = searchParams.get('book') === '1'
+  useEffect(() => {
+    if (!wantsBook || loading || !host || !user) return
+    const role = String(user.role || '').toLowerCase()
+    if (host.available && role !== 'host' && role !== 'admin') {
+      navigate('/book', { state: { host }, replace: true })
+    } else {
+      setSearchParams({}, { replace: true })
+    }
+  }, [wantsBook, loading, host, user, navigate, setSearchParams])
 
   useEffect(() => {
     if (host) {
@@ -626,8 +641,8 @@ export default function HostDetail() {
                       onClick={() => {
                         if (!canBook) return
                         if (!user) {
-                          // Send guests to login, then back to this host page to finish booking.
-                          const from = `/hosts/${host.id}`
+                          // Send guests to login; afterwards they continue straight into the booking flow.
+                          const from = `/hosts/${host.id}?book=1`
                           localStorage.setItem('postLoginRedirect', from)
                           navigate('/login', { state: { from } })
                         } else {

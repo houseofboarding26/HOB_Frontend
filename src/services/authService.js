@@ -24,12 +24,42 @@ export const startGoogleLogin = () => {
   window.location.href = googleLoginUrl()
 }
 
+// Roles come back from the backend as plain strings; compare them case-insensitively
+// ("Host" / "HOST" must behave like "host").
+export const normalizeRole = (role) => (role ? String(role).trim().toLowerCase() : role)
+
 // Landing route for a given role after login.
 // admin → admin panel, host → host panel, customer (or anything else) → website.
-export const roleHome = (role) =>
-  role === 'admin' ? '/admin/dashboard' :
-  role === 'host'  ? '/host/dashboard' :
-  '/'
+export const roleHome = (role) => {
+  const r = normalizeRole(role)
+  return r === 'admin' ? '/admin/dashboard' : r === 'host' ? '/host/dashboard' : '/'
+}
+
+// A visitor who signed up through the "host" form is a customer in the backend until
+// they submit their property. We remember that intent per user so that, when they log in
+// again before finishing, they are taken to the property form (to create the profile)
+// instead of being dropped on the home page.
+const intentKey = (id) => `hostIntent_${id}`
+export const markHostIntent = (id) => {
+  if (id == null) return
+  try { localStorage.setItem(intentKey(id), '1') } catch { /* ignore */ }
+}
+export const hasHostIntent = (id) => {
+  if (id == null) return false
+  try { return localStorage.getItem(intentKey(id)) === '1' } catch { return false }
+}
+export const clearHostIntent = (id) => {
+  if (id == null) return
+  try { localStorage.removeItem(intentKey(id)) } catch { /* ignore */ }
+}
+
+// Where a user lands right after signing in (when no earlier page is waiting for them).
+export const landingFor = (user) => {
+  const role = normalizeRole(user?.role)
+  if (role === 'admin' || role === 'host') return roleHome(role)
+  if (hasHostIntent(user?.id)) return '/become-host'
+  return '/'
+}
 
 // Decode a JWT payload (base64url) without verifying the signature — just to
 // read the user claims (id, email, name, role, ...) the backend embedded.
