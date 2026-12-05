@@ -71,7 +71,7 @@ export default function SafetyPolicy() {
         <ul className="list-disc pl-5 space-y-1.5 mb-5">
           <li>Remain reachable via the contact details provided for the full duration of the boarding period, especially in case of a medical emergency requiring your authorisation.</li>
           <li>Respond promptly to any communication from the Hospitality Partner/Host regarding your pet's condition, behaviour, or an incident.</li>
-          <li>Collect your pet on the agreed check-out date/time; if you anticipate a delay, inform the Host as early as possible to avoid being treated as non-contactable under the Abandonment Clause of the On-Site Care &amp; Safety Agreement.</li>
+          <li>Collect your pet on the agreed check-out date/time; if you anticipate a delay, inform the Host as early as possible to avoid being treated as non-contactable under the Abandonment Clause of the On-Site Care & Safety Agreement.</li>
         </ul>
 
         <p className="font-semibold text-gray-800 mb-2">2.4 Prohibited Conduct</p>
